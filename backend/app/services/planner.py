@@ -269,7 +269,9 @@ def plan_intake_batch(
     if not src.exists() or not src.is_dir():
         raise ValueError(f"源目录不存在或不是文件夹: {source_dir}")
 
-    src_abs = _norm_abs(src)
+    # Expand Windows short names and directory junctions once at the scan root.
+    src = src.resolve()
+    src_abs = str(src)
     tgt_abs = _norm_abs(tgt)
 
     candidate_entries: List[Tuple[Path, Optional[os.stat_result]]] = []
@@ -360,7 +362,7 @@ def plan_intake_batch(
     norm_overrides: Dict[str, Dict[str, Any]] = {}
     if item_overrides:
         for k, v in item_overrides.items():
-            norm_overrides[os.path.normcase(os.path.abspath(k))] = v
+            norm_overrides[os.path.normcase(str(Path(k).resolve()))] = v
 
     # 2. 多线程并发提取元数据 & 计算源哈希/快速指纹
     def _analyze_single(idx_and_entry: Tuple[int, Tuple[Path, Optional[os.stat_result]]]) -> Tuple[int, Dict[str, Any]]:
