@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+    /* 响应式自适应根字号基准（已按用户 4K 27寸 @ 150% 最佳观感上调 1.1x 作为 100% 默认基准） */
+    --base-font-size: 17px;
+    --ui-scale: 1;
+
+    /* Paper Studio 浅色模式令牌 */
+    --bg-canvas: #f4f4f6;
+    --bg-sidebar: #ebebf0;
+    --bg-surface: #ffffff;
+    --bg-elevated: #ffffff;
+    --bg-muted: #f1f1f5;
+    --border-subtle: rgba(24, 24, 27, 0.08);
+    --border-strong: rgba(24, 24, 27, 0.16);
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    color-scheme: light;
+  }
+
+  @media (min-width: 1800px) {
+    :root {
+      --base-font-size: 18.7px;
+    }
+  }
+
+  @media (min-width: 2300px) {
+    :root {
+      /* 4K 27寸 @ 150% Windows 缩放逻辑宽度为 2560px，默认 100% 即对应原先最舒适的 110% 黄金比例 */
+      --base-font-size: 20.35px;
+    }
+  }
+
+  html.dark {
+    /* Digital Darkroom 无色偏中性石墨暗房令牌 */
+    --bg-canvas: #09090b;
+    --bg-sidebar: #0d0d10;
+    --bg-surface: #121216;
+    --bg-elevated: #18181d;
+    --bg-muted: #1e1e24;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    color-scheme: dark;
+  }
+
+  html {
+    height: 100%;
+    width: 100%;
+    font-size: calc(var(--base-font-size) * var(--ui-scale, 1));
+  }
+
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    text-align: left;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* 等宽数字辅助，杜绝传输进度与速率跳动抖动 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 精致细腻滚动条（自适应浅色与暗房模式） */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.5);
+}
