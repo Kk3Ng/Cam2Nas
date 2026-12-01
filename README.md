@@ -1,6 +1,8 @@
 # Cam2Nas
 
-A Windows workstation for importing camera cards to a local disk or NAS. The React interface previews the archive layout before copying. A FastAPI backend groups associated files, records each batch in SQLite and verifies the destination.
+📸 小狗把湿鼻尖凑到镜头前，你按了一次快门，卡里多了一对 RAW 和 JPEG。回到家，把卡交给 Cam2Nas，先看看它们在 NAS 上会住进哪个文件夹，同名的 XMP 编辑记录也能一起搬家。拷完翻开批次账本，每个文件做过什么校验，都能查到。
+
+One wet nose, one shutter click, two files to keep together. Cam2Nas brings RAWs, JPEGs and their sidecars home from your camera card to a local disk or NAS. Preview the folders in the React interface before copying. After the import, the FastAPI backend records each file’s verification result in a SQLite ledger.
 
 ## Run from source
 
